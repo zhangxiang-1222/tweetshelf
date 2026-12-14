@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.deepseek.com https://api.openai.com https://api.anthropic.com; form-action 'none'; base-uri 'none'">
+  <title>TweetShelf · AI 对话</title>
+  <link rel="icon" href="icons/icon-32.png">
+  <link rel="stylesheet" href="chat.css">
+  <script type="module" src="chat.js"></script>
+</head>
+<body>
+  <header>
+    <strong><img src="icons/icon.svg" width="34" height="34" alt="">TweetShelf</strong>
+    <button id="reset" disabled>新建对话</button>
+  </header>
+  <main>
+    <aside aria-label="对话设置">
+      <section>
+        <h2>推文分析</h2>
+        <div id="sources">
+          <div class="row"><span id="accounts-label" class="field-label">选择博主（可多选）</span><button id="refresh">刷新列表</button></div>
+          <div id="accounts" role="group" aria-labelledby="accounts-label"></div>
+          <label for="limit">推文范围</label>
+          <select id="limit">
+            <option value="100">最近 100 条</option>
+            <option value="500">最近 500 条</option>
+            <option value="0">全部缓存推文</option>
+          </select>
+          <p id="cache-note" role="status"></p>
+        </div>
+      </section>
+      <section>
+        <h2>AI 服务</h2>
+        <label for="provider">服务商</label>
+        <select id="provider">
+          <option value="deepseek">DeepSeek</option>
+          <option value="anthropic">Claude</option>
+          <option value="openai">GPT（OpenAI）</option>
+        </select>
+        <label for="model">模型 ID</label>
+        <input id="model" maxlength="100" autocomplete="off" spellcheck="false" placeholder="留空使用默认模型">
+        <details id="settings" open>
+          <summary id="key-state">设置 API Key</summary>
+          <label for="key" id="key-label">API Key</label>
+          <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="仅输入密钥本身" aria-describedby="key-note">
+          <label class="remember-option"><input id="remember-key" type="checkbox" checked> 在此设备上记住 API Key</label>
+          <p id="key-note">默认保存在此 Chrome 用户资料中；取消勾选则仅在本次浏览器会话有效。密钥不会发送到其他服务。保存时只申请所选服务商的 API 权限，不调用模型。</p>
+          <div class="row">
+            <button id="save" class="primary">保存密钥</button>
+            <button id="clear" hidden>清除密钥</button>
+          </div>
+          <p id="key-error" role="alert"></p>
+        </details>
+      </section>
+      <p>问答记录仅在此标签页中保留，刷新或关闭后清空；不同博主组合、范围、服务商和模型分别保留对话。</p>
+    </aside>
+    <section class="chat" aria-label="AI 对话">
+      <div id="log" tabindex="0" role="region" aria-label="对话记录">
+        <div id="welcome">
+          <svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M39 22v8a7 7 0 0 1-7 7H20L9 43v-8a7 7 0 0 1-4-6V15a7 7 0 0 1 7-7h12M14 20h11m-11 7h15"/>
+            <path d="M36 3c1 6 3 8 9 9-6 1-8 3-9 9-1-6-3-8-9-9 6-1 8-3 9-9Z"/>
+          </svg>
+          <h1 id="title">选择博主，开始分析推文</h1>
+          <p id="intro">回答会附上可核对的推文引用。</p>
+          <button id="example"></button>
+        </div>
+        <div id="turns"></div>
+      </div>
+      <form id="composer">
+        <p id="error" role="alert"></p>
+        <div class="box">
+          <label for="question" id="subject">推文分析</label>
+          <textarea id="question" maxlength="4000" rows="3" placeholder="输入你的问题…" aria-describedby="notice" required></textarea>
+          <div class="row">
+            <span id="status" role="status"></span>
+            <button id="send" class="primary" type="submit" disabled>发送</button>
+            <button id="stop" type="button" hidden>停止生成</button>
+          </div>
+        </div>
+        <p id="notice"></p>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

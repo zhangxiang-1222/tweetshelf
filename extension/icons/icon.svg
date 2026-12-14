@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title">
+  <title id="title">TweetShelf · 推笺 Chrome 扩展</title>
+  <defs>
+    <linearGradient id="background" x2="76%" y2="100%">
+      <stop stop-color="#8774ff"/>
+      <stop offset=".54" stop-color="#6353eb"/>
+      <stop offset="1" stop-color="#4936c8"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="34" fill="url(#background)"/>
+  <path fill="#fff" d="M34 24h41l20 20v46a9 9 0 0 1-9 9H34a9 9 0 0 1-9-9V33a9 9 0 0 1 9-9Zm38 5v17h17"/>
+  <path d="M40 52h37M40 65h29M40 78h24" stroke="#6353eb" stroke-width="7" stroke-linecap="round"/>
+  <path fill="#ffd04a" d="M79 43h21v38L89.5 74 79 81Z"/>
+</svg>

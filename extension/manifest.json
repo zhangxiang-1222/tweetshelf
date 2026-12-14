@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "TweetShelf · 推笺",
+  "short_name": "推笺",
+  "description": "将 X 博主的公开推文保存到浏览器，用 DeepSeek、Claude 或 GPT 对比观点、追问细节，点击引用回到原文。",
+  "version": "0.4.1",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "minimum_chrome_version": "109",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "optional_host_permissions": ["https://api.deepseek.com/*", "https://api.openai.com/*", "https://api.anthropic.com/*"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": {
+    "default_title": "TweetShelf · 推笺",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "20": "icons/icon-20.png",
+      "24": "icons/icon-24.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png"
+    }
+  }
+}

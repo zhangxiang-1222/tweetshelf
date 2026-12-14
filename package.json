@@ -1,0 +1,16 @@
+{
+  "name": "tweetshelf",
+  "version": "0.4.1",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "TweetShelf 在 Chrome 中收藏 X 公开推文，用 DeepSeek、Claude 或 GPT 分析并追溯原文。",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "test": "node --test test/chat.test.js test/database.test.js test/extension.test.js test/extension-chat.test.js test/image.test.js test/server.test.js",
+    "check": "node --check server.js && node --check lib/config.js && node --check lib/database.js && node --check lib/chat.js && node --check extension/shared/errors.js && node --check extension/shared/deepseek.js && node --check extension/shared/providers.js && node --check extension/shared/messages.js && node --check extension/shared/image-urls.js && node --check extension/chat-session.js && node --check extension/chat.js && node --check public/app.js && node --check public/chat.js && node --check extension/config.js && node --check extension/storage.js && node --check extension/background.js && node --check extension/content.js && node --check extension/popup.js"
+  }
+}

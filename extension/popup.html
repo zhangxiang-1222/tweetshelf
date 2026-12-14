@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <title>TweetShelf · 推笺 · X 推文收藏与 AI 对话</title>
+  <link rel="icon" href="icons/icon-32.png">
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+  <header><strong><img src="icons/icon.svg" width="28" height="28" alt="">TweetShelf</strong></header>
+  <main>
+    <a id="chat" href="chat.html" target="_blank" rel="noopener noreferrer">AI 对话 <span>DeepSeek · Claude · GPT ↗</span></a>
+    <h1 id="target">识别博主主页…</h1>
+    <p id="hint" role="status">仅采集当前公开主页中博主本人的推文正文和配图链接。</p>
+    <p id="counts" hidden></p>
+    <p id="error" role="alert" hidden></p>
+    <label id="settings" for="limit">本次最多处理（条）
+      <input id="limit" type="number" min="1" max="3200" step="1" value="3200" required>
+    </label>
+    <div class="actions">
+      <button id="toggle" type="button" disabled>开始采集</button>
+      <button id="stop" type="button" hidden>停止采集</button>
+    </div>
+    <section aria-labelledby="storage-title">
+      <div class="storage-row"><strong id="storage-title">插件存储</strong><span id="usage">读取中…</span></div>
+      <progress id="capacity" aria-label="插件存储用量" max="100"></progress>
+      <div class="storage-row">
+        <span id="totals"></span>
+        <button id="clean" type="button" disabled>清空全部推文</button>
+      </div>
+      <p id="warning" role="alert" hidden></p>
+      <p id="feedback" role="status" hidden></p>
+    </section>
+  </main>
+</body>
+</html>
